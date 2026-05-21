@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Online — Universidad de Colima</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ============================================================ -->
+    <!-- PANTALLA DE LOGIN                                            -->
+    <!-- ============================================================ -->
+    <div id="pantalla-login" class="pantalla-login">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-header">
+                    <div class="login-icono">💬</div>
+                    <h1>Chat Online</h1>
+                    <p>Universidad de Colima — PDSI</p>
+                </div>
+                
+                <div class="login-form">
+                    <div class="form-group">
+                        <label for="input-nombre">Nombre de Usuario</label>
+                        <input
+                            type="text"
+                            id="input-nombre"
+                            class="input-nombre"
+                            placeholder="Escribe tu nombre..."
+                            maxlength="25"
+                            autocomplete="off"
+                        />
+                        <p id="error-nombre" class="error-mensaje"></p>
+                    </div>
+
+                    <button id="btn-entrar" class="btn-entrar">
+                        <span>Entrar al Chat</span>
+                        <span class="btn-arrow">→</span>
+                    </button>
+
+                    <div class="login-info">
+                        <p>🔒 Tu nombre será visible para otros usuarios en el chat</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- PANTALLA DEL CHAT                                            -->
+    <!-- ============================================================ -->
+    <div id="pantalla-chat" class="pantalla-chat oculto">
+        
+        <!-- HEADER -->
+        <header class="chat-header">
+            <div class="header-content">
+                <div class="header-izquierda">
+                    <span class="header-icono">💬</span>
+                    <div class="header-info">
+                        <h2>Chat Online</h2>
+                        <span class="usuarios-activos" id="usuarios-count">1 usuario</span>
+                    </div>
+                </div>
+                <div class="header-derecha">
+                    <span class="usuario-label">Tu usuario:</span>
+                    <span id="nombre-usuario" class="nombre-usuario-header"></span>
+                    <button id="btn-salir" class="btn-salir" title="Salir del chat">🚪</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- CONTENEDOR PRINCIPAL CON SIDEBAR -->
+        <div class="chat-main">
+            
+            <!-- ÁREA DE MENSAJES -->
+            <main id="area-mensajes" class="area-mensajes">
+                <!-- Los mensajes aparecen aquí -->
+            </main>
+
+            <!-- BARRA LATERAL DE EMOJIS -->
+            <aside class="emojis-sidebar">
+                <div class="emojis-header">
+                    <h3>Emojis</h3>
+                </div>
+                <div id="emojis-grid" class="emojis-grid">
+                    <!-- Los emojis se cargan aquí con JavaScript -->
+                </div>
+            </aside>
+        </div>
+
+        <!-- FOOTER - ÁREA DE ESCRITURA -->
+        <footer class="chat-footer">
+            <div class="input-group">
+                <input
+                    type="text"
+                    id="input-mensaje"
+                    class="input-mensaje"
+                    placeholder="Escribe un mensaje..."
+                    maxlength="300"
+                    autocomplete="off"
+                />
+                <button id="btn-enviar" class="btn-enviar" title="Enviar mensaje">
+                    <span>Enviar</span>
+                </button>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>
